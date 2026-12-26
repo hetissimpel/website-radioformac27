@@ -19,7 +19,7 @@
 <div class="wrap stage">
 <div class="mac">
 <div class="screen"></div>
-<time id="clock">1:07 PM</time>
+<time id="clock"><span>1</span><span>:</span><span>07 PM</span></time>
 <div class="menu" role="group" aria-label="Example of the Radio menu. It plays no sound.">
 <div class="player">
 <div data-part="song"><b id="station">NPO Radio 2</b><span id="song" aria-live="polite">Di-rect - Brother</span></div>
@@ -96,8 +96,15 @@
     li.onmouseenter = () => part.classList.add("lit");
     li.onmouseleave = () => part.classList.remove("lit");
   }
-  const tick = () => { $("clock").textContent = new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }); };
-  tick(); setInterval(tick, 5000); show();
+  const [hour, colon, rest] = $("clock").children;
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const tick = () => {
+    const now = new Date();
+    [hour.textContent, rest.textContent] = now.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }).split(":");
+    colon.style.visibility = now.getSeconds() % 2 && !still.matches ? "hidden" : "";
+    setTimeout(tick, 1000 - now.getMilliseconds());
+  };
+  tick(); show();
 })();
 </script>
 </main>
