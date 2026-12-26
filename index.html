@@ -98,9 +98,13 @@
   }
   const [hour, colon, minute, colon2, second] = $("clock").children;
   const still = matchMedia("(prefers-reduced-motion: reduce)");
+  // 12 or 24 hours, as is usual for the visitor's language and region
+  const { hour12 } = new Intl.DateTimeFormat(undefined, { hour: "numeric" }).resolvedOptions();
+  const format = hour12 ? { hour: "numeric", hourCycle: "h12" } : { hour: "2-digit", hourCycle: "h23" };
+  const clock = new Intl.DateTimeFormat("en-US", { ...format, minute: "2-digit", second: "2-digit" });
   const tick = () => {
     const now = new Date();
-    [hour.textContent, minute.textContent, second.textContent] = now.toLocaleTimeString("en-US").split(":");
+    [hour.textContent, minute.textContent, second.textContent] = clock.format(now).split(":");
     colon.style.visibility = colon2.style.visibility = now.getSeconds() % 2 && !still.matches ? "hidden" : "";
     setTimeout(tick, 1000 - now.getMilliseconds());
   };
