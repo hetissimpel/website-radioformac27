@@ -32,12 +32,14 @@
 <div class="row fav" data-song=""><button type="button" class="remove" aria-label="Remove Radio 10 from Favourites"><img src="img/heart-small.png" alt="" width="10" height="12"></button><button type="button" class="name">Radio 10</button></div>
 <div class="row fav" data-song=""><button type="button" class="remove" aria-label="Remove NPO Radio 1 from Favourites"><img src="img/heart-small.png" alt="" width="10" height="12"></button><button type="button" class="name">NPO Radio 1</button></div>
 <div class="row fav" data-song=""><button type="button" class="remove" aria-label="Remove Sky Radio from Favourites"><img src="img/heart-small.png" alt="" width="10" height="12"></button><button type="button" class="name">Sky Radio</button></div>
+<div class="row empty" id="empty" hidden>Add favourites first</div>
 </div>
 <hr>
-<div class="row" data-part="search"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.6"/><path d="M10.3 10.3 14 14"/></svg>Search &amp; Add Stations…<kbd>⌘ A</kbd></div>
+<div class="row" data-part="search"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.6"/><path d="M10.3 10.3 14 14"/></svg>Add Stations…<kbd>⌘ A</kbd></div>
+<div class="row" data-part="history"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.4V8l2.4 1.6"/></svg>History…</div>
 <div class="row" data-part="settings"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><circle cx="8" cy="8" r="6.7" stroke-width="1.5" stroke-linecap="butt" stroke-dasharray="1.75 1.758"/><circle cx="8" cy="8" r="1.7"/><path d="M9.7 8h3.6M7.15 6.5 5.4 3.4M7.15 9.5l-1.75 3.1"/></svg>Settings…<kbd>⌘ ,</kbd></div>
 <hr>
-<div class="row"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><rect x="1" y="2.6" width="14" height="10.8" rx="2.4"/><path d="m6.2 6.2 3.6 3.6m0-3.6L6.2 9.8"/></svg>Quit Radio<kbd>⌘ Q</kbd></div>
+<div class="row">Quit Radio<kbd>⌘ Q</kbd></div>
 </div>
 <p class="hint">Try the menu. This example plays no sound.</p>
 </div>
@@ -49,6 +51,7 @@
 <li data-lights="search">Add your own radio stations</li>
 <li data-lights="favs">Favourite your favourite radio stations</li>
 <li data-lights="song">Song titles show in the menu and in Notification Centre</li>
+<li data-lights="history">See the last 100 songs you heard, and look them up in Apple Music</li>
 <li data-lights="buttons">Play and stop with the media keys on your keyboard</li>
 <li data-lights="settings">Opens when you log in, if you like</li>
 <li data-lights="favs">Sync your favourites over iCloud to your Macs</li>
@@ -65,6 +68,7 @@
 <p>Now Radio is back, rebuilt from scratch for today’s Mac.</p></section>
 <section id="requirements"><h2>System requirements</h2>
 <p>Radio needs macOS 14 or later. It works on Macs with Apple silicon and with an Intel processor. You need an internet connection to listen.</p>
+<p>The app is in English and Dutch. It follows the language of your Mac.</p>
 <p>Questions? See <a href="support">Support</a>, or email <a href="mailto:radio@hetissimpel.nl">radio@hetissimpel.nl</a>.</p></section>
 </div>
 <script>
@@ -81,6 +85,7 @@
     $("heart").setAttribute("aria-label", liked ? "Remove from Favourites" : "Add to Favourites");
     $("mute").firstChild.src = muted ? images.muted : images.speaker;
     $("mute").setAttribute("aria-label", muted ? "Unmute" : "Mute");
+    $("empty").hidden = favs.some((f) => !f.hidden);
     for (const f of favs) f.querySelector(".name").setAttribute("aria-pressed", f === current);
   };
   const images = { stop: "img/stop.png", play: "img/play.png", on: "img/heart-on.png", off: "img/heart-off.png", speaker: "img/speaker.png", muted: "img/speaker-muted.png" };

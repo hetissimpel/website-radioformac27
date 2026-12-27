@@ -66,6 +66,7 @@ footer .note{flex-basis:100%;color:#c3d1e6}
 .row[hidden]{display:none}
 .row .icon{position:absolute;left:10px;top:4px;width:16px;height:16px}
 .row kbd{margin-left:auto;font:inherit;color:#0006}
+.empty{color:#0006}
 .fav{padding:0}
 .fav button{height:24px;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
 .fav .remove{flex:none;width:33px;padding:0 0 0 3px;display:grid;place-items:center}
@@ -75,7 +76,7 @@ footer .note{flex-basis:100%;color:#c3d1e6}
 .fav .name[aria-pressed=true]::after{content:"";position:absolute;right:13px;top:5px;width:4px;height:9px;border:solid;border-width:0 1.8px 1.8px 0;transform:rotate(40deg)}
 .menu hr{margin:5px 15px;border:0;border-top:1px solid #0000001f}
 .lit{border-radius:7px;box-shadow:0 0 0 3px var(--ring)}
-.hint{position:absolute;left:78px;top:402px;width:281px;margin:0;text-align:center;color:#fff;text-shadow:0 1px 3px #0007}
+.hint{position:absolute;left:78px;top:426px;width:281px;margin:0;text-align:center;color:#fff;text-shadow:0 1px 3px #0007}
 .intro{padding:30px 0 70px;text-shadow:0 1px 4px #0b2a5c66}
 .intro .logo svg{height:64px}
 .intro h1 span{display:block}
@@ -92,7 +93,7 @@ footer .note{flex-basis:100%;color:#c3d1e6}
 .sky.front .stage{display:flex;padding:0}
 .intro{order:-1}
 .intro{padding:26px 24px 10px;max-width:620px}
-.mac{flex:none;align-self:flex-start;margin:14px 0 -380px calc(50vw - 218px)}
+.mac{flex:none;align-self:flex-start;margin:14px 0 -360px calc(50vw - 218px)}
 }
 @media(max-width:760px){
 .sky{background-size:auto 200%}
