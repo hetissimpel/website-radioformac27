@@ -88,6 +88,9 @@ function bind(node, get) {
   }
   return work.concat([...node.childNodes].flatMap((c) => bind(c, get)));
 }
+// Each click: hard parts touch (hits, in ms) and ring very briefly (modes: Hz, ms, loudness). 0.6 = the chosen loudness.
+const BALL = { step: 5, loud: 0.3 * 0.6, hits: [[0, 0.35], [7, 1]], modes: [[1900, 3, 0.8], [3100, 2.4, 1], [4900, 1.4, 0.6]], scrape: 0.35 };
+const STOP = { loud: 0.42 * 0.6, hits: [[0, 1], [9, 0.3]], modes: [[620, 7, 0.8], [1250, 5, 1], [2300, 3, 0.7], [3900, 1.6, 0.4]], scrape: 0.3 };
 class Component extends DCLogic {
   state = { t: 2, on: true, air: false, v: 60, look: 25, side: 15 };
   componentWillUnmount() { clearInterval(this.timer); clearInterval(this.swing); clearTimeout(this.wait); if (this.ctx) this.ctx.close(); }
@@ -140,16 +143,31 @@ class Component extends DCLogic {
       this.setState({ look: look * k, side: side * k });
     }, 25);
   }
-  // The light ratchet of the volume knob: one soft tick for every 4% of the way.
-  ratchet() {
+  // One click as samples. Every click differs a little, as in a real mechanism.
+  samples(kind, rate) {
+    const n = Math.round(rate * 0.045), x = new Float32Array(n), vary = () => 1 + (Math.random() - 0.5) * 0.06;
+    for (const [ms, power] of kind.hits) {
+      const s0 = Math.round(ms * vary() * rate / 1000);
+      for (const [hz, die, amp] of kind.modes) {
+        const w = 2 * Math.PI * hz * vary() / rate, d = die * rate / 1000;
+        for (let k = 0; s0 + k < n; k++) x[s0 + k] += power * amp * Math.sin(w * k) * Math.exp(-k / d);
+      }
+      for (let k = 0; k < rate * 0.002 && s0 + k < n; k++) x[s0 + k] += power * kind.scrape * (Math.random() * 2 - 1) * Math.exp(-k / (rate * 0.0004));
+    }
+    let top = 0;
+    for (const s of x) top = Math.max(top, Math.abs(s));
+    const g = kind.loud * (0.9 + Math.random() * 0.2) / top;
+    for (let k = 0; k < n; k++) x[k] *= g * Math.min(1, (n - k) / (rate * 0.004));
+    return x;
+  }
+  // The ratchet of the volume knob (a ball that falls into a notch every 5%) and the heavier click at its two stops.
+  ratchet(stop) {
     this.wake();
     const c = this.ctx;
     if (!c || c.state !== 'running') return;
-    const n = Math.round(c.sampleRate * 0.012), buf = c.createBuffer(1, n, c.sampleRate), x = buf.getChannelData(0);
-    for (let k = 0; k < n; k++) x[k] = (Math.random() * 2 - 1) * Math.exp(-k / (c.sampleRate * 0.0012));
-    const tick = c.createBufferSource(), band = c.createBiquadFilter(), loud = c.createGain();
-    tick.buffer = buf; band.type = 'bandpass'; band.frequency.value = 3800; band.Q.value = 1.2; loud.gain.value = 0.3;
-    tick.connect(band); band.connect(loud); loud.connect(c.destination); tick.start();
+    const x = this.samples(stop ? STOP : BALL, c.sampleRate), buf = c.createBuffer(1, x.length, c.sampleRate), src = c.createBufferSource(), at = Math.max(c.currentTime, this.free || 0);
+    if (at > c.currentTime + 0.12) return;
+    buf.getChannelData(0).set(x); src.buffer = buf; src.connect(c.destination); src.start(at); this.free = at + 0.022;
   }
   hiss(t) { return Math.max(0, Math.min(1, (Math.abs(t - Math.round(t)) - 0.05) / 0.3)); }
   // How far before its own line the needle already cuts through a name (1 = the way between two stations).
@@ -195,7 +213,7 @@ class Component extends DCLogic {
     // The disc has 24 places, 15 degrees apart, and turns without an end.
     const names = [];
     for (let k = i - 5; k <= i + 5; k++) { const here = on && k === at; names.push({ n: N[wrap(k)], a: (k * 15) + 'deg', w: here ? 600 : 400, c: here ? '#232320' : '#5c5b55' }); }
-    const setVol = (x) => { x = Math.max(0, Math.min(100, x)); if (Math.floor(x / 4) !== Math.floor(this.state.v / 4)) this.ratchet(); this.noise(this.state.on ? this.hiss(this.state.t) : 0, x); this.setState({ v: x }); };
+    const setVol = (x) => { x = Math.max(0, Math.min(100, x)); let n = this.notch ?? 12, clicks = 0; while (Math.abs(x / 5 - n) > 0.6) { n += Math.sign(x / 5 - n); if (++clicks <= 5) this.ratchet(); } this.notch = n; if (x !== this.state.v && (x === 0 || x === 100)) this.ratchet(true); this.noise(this.state.on ? this.hiss(this.state.t) : 0, x); this.setState({ v: x }); };
     const drag = (value, apply, end) => ({
       down: (e) => { this.last = value(e); this.moved = 0; e.currentTarget.setPointerCapture(e.pointerId); },
       move: (e) => { if (this.last == null) return; const a = value(e), d = a - this.last; this.last = a; this.moved += Math.abs(d); if (this.moved > 2) apply(d); },
