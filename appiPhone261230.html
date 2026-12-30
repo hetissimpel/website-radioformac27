@@ -145,15 +145,11 @@ class Component extends DCLogic {
     this.wake();
     const c = this.ctx;
     if (!c || c.state !== 'running') return;
-    const n = Math.round(c.sampleRate * 0.025), buf = c.createBuffer(1, n, c.sampleRate), x = buf.getChannelData(0);
-    for (let k = 0; k < n; k++) x[k] = (Math.random() * 2 - 1) * Math.exp(-k / (c.sampleRate * 0.003));
+    const n = Math.round(c.sampleRate * 0.012), buf = c.createBuffer(1, n, c.sampleRate), x = buf.getChannelData(0);
+    for (let k = 0; k < n; k++) x[k] = (Math.random() * 2 - 1) * Math.exp(-k / (c.sampleRate * 0.0012));
     const tick = c.createBufferSource(), band = c.createBiquadFilter(), loud = c.createGain();
-    tick.buffer = buf; band.type = 'bandpass'; band.frequency.value = 2000; band.Q.value = 0.8; loud.gain.value = 0.6;
+    tick.buffer = buf; band.type = 'bandpass'; band.frequency.value = 3800; band.Q.value = 1.2; loud.gain.value = 0.3;
     tick.connect(band); band.connect(loud); loud.connect(c.destination); tick.start();
-    const knock = c.createOscillator(), fade = c.createGain(), at = c.currentTime;
-    knock.frequency.setValueAtTime(190, at); knock.frequency.exponentialRampToValueAtTime(90, at + 0.03);
-    fade.gain.setValueAtTime(0.22, at); fade.gain.exponentialRampToValueAtTime(0.001, at + 0.035);
-    knock.connect(fade); fade.connect(c.destination); knock.start(at); knock.stop(at + 0.04);
   }
   hiss(t) { return Math.max(0, Math.min(1, (Math.abs(t - Math.round(t)) - 0.05) / 0.3)); }
   // How far before its own line the needle already cuts through a name (1 = the way between two stations).
