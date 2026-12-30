@@ -160,7 +160,7 @@ class Component extends DCLogic {
     for (let k = 0; k < n; k++) x[k] *= g * Math.min(1, (n - k) / (rate * 0.004));
     return x;
   }
-  // The ratchet of the volume knob (a ball that falls into a notch every 5%) and the same click, 5% louder, at its two stops.
+  // The ratchet of the volume knob (a ball that falls into a notch every 6.5%, 15 from start to end) and the same click, 5% louder, at its two stops.
   ratchet(stop) {
     this.wake();
     const c = this.ctx;
@@ -213,7 +213,7 @@ class Component extends DCLogic {
     // The disc has 24 places, 15 degrees apart, and turns without an end.
     const names = [];
     for (let k = i - 5; k <= i + 5; k++) { const here = on && k === at; names.push({ n: N[wrap(k)], a: (k * 15) + 'deg', w: here ? 600 : 400, c: here ? '#232320' : '#5c5b55' }); }
-    const setVol = (x) => { x = Math.max(0, Math.min(100, x)); let n = this.notch ?? 12, clicks = 0; while (Math.abs(x / 5 - n) > 0.6) { n += Math.sign(x / 5 - n); if (++clicks <= 5) this.ratchet(); } this.notch = n; if (x !== this.state.v && (x === 0 || x === 100)) this.ratchet(true); this.noise(this.state.on ? this.hiss(this.state.t) : 0, x); this.setState({ v: x }); };
+    const setVol = (x) => { x = Math.max(0, Math.min(100, x)); let n = this.notch ?? 9, clicks = 0; const place = x / 6.5; while (Math.abs(place - n) > 0.6) { n += Math.sign(place - n); if (++clicks <= 5) this.ratchet(); } this.notch = n; if (x !== this.state.v && (x === 0 || x === 100)) this.ratchet(true); this.noise(this.state.on ? this.hiss(this.state.t) : 0, x); this.setState({ v: x }); };
     const drag = (value, apply, end) => ({
       down: (e) => { this.last = value(e); this.moved = 0; e.currentTarget.setPointerCapture(e.pointerId); },
       move: (e) => { if (this.last == null) return; const a = value(e), d = a - this.last; this.last = a; this.moved += Math.abs(d); if (this.moved > 2) apply(d); },
