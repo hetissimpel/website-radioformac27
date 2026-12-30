@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radio voor iPhone: proef met diepte</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{color-scheme:light}
+body{margin:0;min-height:100vh;align-items:flex-start;overscroll-behavior:none;background:#F6F5F1;display:flex;justify-content:center}
+#box{flex:none;overflow:hidden}
+#app{--d:0px;width:470px;transform-origin:0 0;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+html{-webkit-text-size-adjust:100%}
+button{-webkit-tap-highlight-color:transparent;font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid #232320;outline-offset:3px}
+#tilt{display:none}.motion #tilt{display:block}.motion .manual{display:none!important}
+</style>
+</head>
+<body>
+<main id="box"><div id="app"></div></main>
+<template id="view"><div style="width: 470px; height: calc(1010px - var(--d)); box-sizing: border-box; position: relative; font-family: 'Helvetica Neue', Helvetica, Inter, Arial, sans-serif; color: #232320; ">
+<div style="position: absolute; left: 40px; top: 30px; width: 390px; height: calc(844px - var(--d)); border-radius: 44px; overflow: hidden; background: #CFCCC2; box-shadow: 0 0 0 1px rgba(60,55,40,.18); transform: {{scene}}">
+<span aria-hidden="true" style="position: absolute; left: 12px; top: 92px; width: 366px; height: calc(730px - var(--d)); border-radius: 26px; box-shadow: 0 10px 26px 4px rgba(60,55,40,.5); transform: {{floor}}"></span>
+<sc-for list="{{caseLow}}" as="q" hint-placeholder-count="1"><span aria-hidden="true" style="position: absolute; left: 12px; top: 92px; width: 366px; height: calc(730px - var(--d)); border-radius: 26px; pointer-events: none; background: {{q.c}}; transform: {{q.t}}"></span></sc-for>
+<sc-for list="{{wheelSide}}" as="q" hint-placeholder-count="1"><span aria-hidden="true" style="position: absolute; left: 215px; top: 81px; width: 158px; height: 158px; border-radius: 79px; pointer-events: none; background: {{q.c}}; transform: {{q.t}}"></span></sc-for>
+<button onPointerDown="{{wheel.down}}" onPointerMove="{{wheel.move}}" onPointerUp="{{wheel.up}}" onPointerCancel="{{wheel.up}}" onKeyDown="{{keys}}" aria-label="Afstemwiel: volgende favoriet" style="position: absolute; left: 224px; top: 52px; width: 140px; height: 64px; touch-action: none; cursor: ew-resize"><svg aria-hidden="true" width="140" height="64" viewBox="0 0 140 64" style="position: absolute; left: 0; top: 16px; display: block; overflow: visible; transform: {{wheelTop}}"><defs><linearGradient id="wheelFace" x1="0" y1="12" x2="0" y2="42" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4a4a45"></stop><stop offset="1" stop-color="#232321"></stop></linearGradient></defs><path d="M67.8 13.0L68.8 9.0L71.2 9.0L72.2 13.0L74.7 13.1L76.1 9.2L78.4 9.4L79.1 13.5L81.5 13.8L83.3 10.1L85.6 10.5L85.9 14.6L88.3 15.2L90.4 11.5L92.6 12.1L92.6 16.3L94.9 17.0L97.3 13.6L99.5 14.4L99.1 18.5L101.4 19.5L104.0 16.3L106.1 17.3L105.4 21.4L107.6 22.5L110.5 19.5L112.5 20.7L111.4 24.7L113.5 26.0L116.7 23.4L118.6 24.7L117.1 28.6L119.1 30.1L122.5 27.7L124.2 29.2L122.5 32.9L124.3 34.6L127.9 32.5L129.5 34.1L127.4 37.7L129.1 39.5L132.8 37.8L134.3 39.5L131.9 42.9L133.4 44.9L137.3 43.4L138.6 45.3L136.0 48.5L137.3 50.6L141.3 49.5L142.5 51.5L139.5 54.4L140.6 56.6L144.7 55.9L145.7 58.0L142.5 60.6L143.5 62.9L147.6 62.5L148.4 64.7L145.0 67.1L145.7 69.4L149.9 69.4L150.5 71.6L146.8 73.7L147.4 76.1L151.5 76.4L151.9 78.7L148.2 80.5L148.5 82.9L152.6 83.6L152.8 85.9L148.9 87.3L149.0 89.8L153.0 90.8L153.0 93.2L149.0 94.2L148.9 96.7L152.8 98.1L152.6 100.4L148.5 101.1L148.2 103.5L151.9 105.3L151.5 107.6L147.4 107.9L146.8 110.3L150.5 112.4L149.9 114.6L145.7 114.6L145.0 116.9L148.4 119.3L147.6 121.5L143.5 121.1L142.5 123.4L145.7 126.0L144.7 128.1L140.6 127.4L139.5 129.6L142.5 132.5L141.3 134.5L137.3 133.4L136.0 135.5L138.6 138.7L137.3 140.6L133.4 139.1L131.9 141.1L134.3 144.5L132.8 146.2L129.1 144.5L127.4 146.3L129.5 149.9L127.9 151.5L124.3 149.4L122.5 151.1L124.2 154.8L122.5 156.3L119.1 153.9L117.1 155.4L118.6 159.3L116.7 160.6L113.5 158.0L111.4 159.3L112.5 163.3L110.5 164.5L107.6 161.5L105.4 162.6L106.1 166.7L104.0 167.7L101.4 164.5L99.1 165.5L99.5 169.6L97.3 170.4L94.9 167.0L92.6 167.7L92.6 171.9L90.4 172.5L88.3 168.8L85.9 169.4L85.6 173.5L83.3 173.9L81.5 170.2L79.1 170.5L78.4 174.6L76.1 174.8L74.7 170.9L72.2 171.0L71.2 175.0L68.8 175.0L67.8 171.0L65.3 170.9L63.9 174.8L61.6 174.6L60.9 170.5L58.5 170.2L56.7 173.9L54.4 173.5L54.1 169.4L51.7 168.8L49.6 172.5L47.4 171.9L47.4 167.7L45.1 167.0L42.7 170.4L40.5 169.6L40.9 165.5L38.6 164.5L36.0 167.7L33.9 166.7L34.6 162.6L32.4 161.5L29.5 164.5L27.5 163.3L28.6 159.3L26.5 158.0L23.3 160.6L21.4 159.3L22.9 155.4L20.9 153.9L17.5 156.3L15.8 154.8L17.5 151.1L15.7 149.4L12.1 151.5L10.5 149.9L12.6 146.3L10.9 144.5L7.2 146.2L5.7 144.5L8.1 141.1L6.6 139.1L2.7 140.6L1.4 138.7L4.0 135.5L2.7 133.4L-1.3 134.5L-2.5 132.5L0.5 129.6L-0.6 127.4L-4.7 128.1L-5.7 126.0L-2.5 123.4L-3.5 121.1L-7.6 121.5L-8.4 119.3L-5.0 116.9L-5.7 114.6L-9.9 114.6L-10.5 112.4L-6.8 110.3L-7.4 107.9L-11.5 107.6L-11.9 105.3L-8.2 103.5L-8.5 101.1L-12.6 100.4L-12.8 98.1L-8.9 96.7L-9.0 94.2L-13.0 93.2L-13.0 90.8L-9.0 89.8L-8.9 87.3L-12.8 85.9L-12.6 83.6L-8.5 82.9L-8.2 80.5L-11.9 78.7L-11.5 76.4L-7.4 76.1L-6.8 73.7L-10.5 71.6L-9.9 69.4L-5.7 69.4L-5.0 67.1L-8.4 64.7L-7.6 62.5L-3.5 62.9L-2.5 60.6L-5.7 58.0L-4.7 55.9L-0.6 56.6L0.5 54.4L-2.5 51.5L-1.3 49.5L2.7 50.6L4.0 48.5L1.4 45.3L2.7 43.4L6.6 44.9L8.1 42.9L5.7 39.5L7.2 37.8L10.9 39.5L12.6 37.7L10.5 34.1L12.1 32.5L15.7 34.6L17.5 32.9L15.8 29.2L17.5 27.7L20.9 30.1L22.9 28.6L21.4 24.7L23.3 23.4L26.5 26.0L28.6 24.7L27.5 20.7L29.5 19.5L32.4 22.5L34.6 21.4L33.9 17.3L36.0 16.3L38.6 19.5L40.9 18.5L40.5 14.4L42.7 13.6L45.1 17.0L47.4 16.3L47.4 12.1L49.6 11.5L51.7 15.2L54.1 14.6L54.4 10.5L56.7 10.1L58.5 13.8L60.9 13.5L61.6 9.4L63.9 9.2L65.3 13.1Z" fill="#2b2b28" transform="rotate({{wheelRot}} 70 92)"></path><circle cx="70" cy="92" r="77" fill="url(#wheelFace)"></circle><circle cx="70" cy="92" r="69" fill="none" stroke="#161614" stroke-width="1.500"></circle><circle cx="70" cy="92" r="67.500" fill="none" stroke="#ffffff" stroke-opacity=".16" stroke-width="1"></circle></svg></button>
+<sc-for list="{{caseHigh}}" as="q" hint-placeholder-count="1"><span aria-hidden="true" style="position: absolute; left: 12px; top: 92px; width: 366px; height: calc(730px - var(--d)); border-radius: 26px; pointer-events: none; background: {{q.c}}; transform: {{q.t}}"></span></sc-for>
+<div style="position: absolute; left: 12px; top: 92px; width: 366px; height: calc(730px - var(--d)); box-sizing: border-box; border-radius: 26px; background: #EFEDE7; box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(255,255,255,.5)"></div>
+<div onPointerDown="{{disc.down}}" onPointerMove="{{disc.move}}" onPointerUp="{{disc.up}}" onPointerCancel="{{disc.up}}" style="position: absolute; left: 0; top: 92px; width: 390px; height: 470px; touch-action: none; cursor: grab; background: linear-gradient(180deg, #77736a, #a7a398 45%, #8a867b); clip-path: path('M38.7 190.3L238.0 40.1A18 18 0 0 1 263.8 44.5A334 334 0 0 1 263.8 415.5A18 18 0 0 1 238.0 419.9L38.7 269.7A66 66 0 0 0 38.7 190.3Z')">
+<div style="position: absolute; inset: 0; background: #FBFAF6; clip-path: path('M38.7 190.3L238.0 40.1A18 18 0 0 1 263.8 44.5A334 334 0 0 1 263.8 415.5A18 18 0 0 1 238.0 419.9L38.7 269.7A66 66 0 0 0 38.7 190.3Z'); transform: {{deep}}">
+<div style="position: absolute; left: -14px; top: 230px; width: 0; height: 0; transform: rotate({{rot}})">
+<sc-for list="{{names}}" as="s" hint-placeholder-count="8"><span style="position: absolute; left: 0; top: -26px; width: 320px; height: 26px; box-sizing: border-box; padding-right: 16px; text-align: right; border-bottom: 1px solid #b5b2a8; background-clip: content-box; transform-origin: 0 100%; transform: rotate({{s.a}}); font-size: 18px; line-height: 23px; white-space: nowrap; font-weight: {{s.w}}; color: {{s.c}}">{{s.n}}</span></sc-for>
+</div>
+<svg aria-hidden="true" width="390" height="470" viewBox="0 0 390 470" style="position: absolute; left: 0; top: 0; pointer-events: none"><path d="M38.7 190.3L238.0 40.1A18 18 0 0 1 263.8 44.5A334 334 0 0 1 263.8 415.5A18 18 0 0 1 238.0 419.9L38.7 269.7A66 66 0 0 0 38.7 190.3Z" fill="none" stroke="#3c3a30" stroke-opacity=".07" stroke-width="26"></path><path d="M38.7 190.3L238.0 40.1A18 18 0 0 1 263.8 44.5A334 334 0 0 1 263.8 415.5A18 18 0 0 1 238.0 419.9L38.7 269.7A66 66 0 0 0 38.7 190.3Z" fill="none" stroke="#3c3a30" stroke-opacity=".12" stroke-width="12"></path></svg>
+</div>
+<svg aria-hidden="true" width="390" height="470" viewBox="0 0 390 470" style="position: absolute; left: 0; top: 0; pointer-events: none; transform: {{deep}}"><path d="M30 233H330" stroke="#3c3a30" stroke-opacity=".22" stroke-width="3"></path></svg>
+<svg aria-hidden="true" width="390" height="470" viewBox="0 0 390 470" style="position: absolute; left: 0; top: 0; pointer-events: none; transform: {{needle}}"><path d="M30 230H330" stroke="#D8281E" stroke-width="2.500"></path></svg>
+<div aria-hidden="true" style="position: absolute; left: -200px; top: -200px; width: 800px; height: 900px; pointer-events: none; background: linear-gradient(118deg, rgba(255,255,255,0) 40%, rgba(255,255,255,.75) 45%, rgba(255,255,255,.35) 52%, rgba(255,255,255,0) 53%, rgba(255,255,255,0) 56%, rgba(255,255,255,.4) 57%, rgba(255,255,255,0) 60%); opacity: {{shine}}; transform: {{glass}}"></div>
+</div>
+<svg aria-hidden="true" width="390" height="844" viewBox="0 0 390 844" style="position: absolute; left: 0; top: 0; pointer-events: none"><path d="M38.7 282.3L238.0 132.1A18 18 0 0 1 263.8 136.5A334 334 0 0 1 263.8 507.5A18 18 0 0 1 238.0 511.9L38.7 361.7A66 66 0 0 0 38.7 282.3Z" fill="none" stroke="#ffffff" stroke-opacity=".9" stroke-width="2"></path><path d="M327 322l17 -8.500v17z" fill="#D8281E"></path></svg>
+<span style="position: absolute; left: 45px; top: calc(767px - var(--d)); display: flex"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v8"></path><path d="M7 6.500a7.500 7.500 0 1 0 10 0"></path></svg></span><span aria-hidden="true" style="position: absolute; left: 32px; top: calc(708px - var(--d)); width: 52px; height: 52px; border-radius: 26px; box-shadow: 0 5px 9px 1px rgba(60,55,40,.5)"></span><sc-for list="{{s1}}" as="q" hint-placeholder-count="1"><span aria-hidden="true" style="position: absolute; left: 32px; top: calc(708px - var(--d)); width: 52px; height: 52px; border-radius: 26px; pointer-events: none; background: {{q.c}}; transform: {{q.t}}"></span></sc-for>
+<button onClick="{{toggle}}" aria-pressed="{{on}}" aria-label="Aan/uit" style="position: absolute; left: 32px; top: calc(708px - var(--d)); width: 52px; height: 52px; border-radius: 26px; box-sizing: border-box; padding: 4px; background: linear-gradient(155deg, #c4c0b4, #e9e6de 48%, #fffefb) content-box, linear-gradient(155deg, #ffffff, #d2cec3) border-box; box-shadow: inset 0 1px 0 #fff; transform: {{top1}}"></button>
+<span style="position: absolute; left: 109px; top: calc(767px - var(--d)); display: flex"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 13l4.500 7h-9z" fill="currentColor"></path><path d="M8 11.500a5.500 5.500 0 0 1 8 0M5 8.500a9.700 9.700 0 0 1 14 0"></path></svg></span><span aria-hidden="true" style="position: absolute; left: 96px; top: calc(708px - var(--d)); width: 52px; height: 52px; border-radius: 26px; box-shadow: 0 5px 9px 1px rgba(60,55,40,.5)"></span><sc-for list="{{s2}}" as="q" hint-placeholder-count="1"><span aria-hidden="true" style="position: absolute; left: 96px; top: calc(708px - var(--d)); width: 52px; height: 52px; border-radius: 26px; pointer-events: none; background: {{q.c}}; transform: {{q.t}}"></span></sc-for>
+<button onClick="{{airplay}}" aria-pressed="{{air}}" aria-label="AirPlay" style="position: absolute; left: 96px; top: calc(708px - var(--d)); width: 52px; height: 52px; border-radius: 26px; box-sizing: border-box; padding: 4px; background: linear-gradient(155deg, #c4c0b4, #e9e6de 48%, #fffefb) content-box, linear-gradient(155deg, #ffffff, #d2cec3) border-box; box-shadow: inset 0 1px 0 #fff; transform: {{top2}}"></button>
+<span style="position: absolute; left: 52px; top: calc(680px - var(--d)); width: 12px; height: 12px; border-radius: 6px; background: {{l1}}; box-shadow: {{l1Glow}}"></span><span style="position: absolute; left: 116px; top: calc(680px - var(--d)); width: 12px; height: 12px; border-radius: 6px; background: {{l2}}; box-shadow: {{l2Glow}}"></span>
+<span aria-hidden="true" style="position: absolute; left: 160px; top: calc(708px - var(--d)); width: 52px; height: 52px; border-radius: 26px; box-shadow: 0 5px 9px 1px rgba(60,55,40,.5)"></span><sc-for list="{{s3}}" as="q" hint-placeholder-count="1"><span aria-hidden="true" style="position: absolute; left: 160px; top: calc(708px - var(--d)); width: 52px; height: 52px; border-radius: 26px; pointer-events: none; background: {{q.c}}; transform: {{q.t}}"></span></sc-for>
+<button type="button" onClick="{{settings}}" aria-label="Instellingen" style="position: absolute; left: 160px; top: calc(708px - var(--d)); width: 52px; height: 52px; border-radius: 26px; box-sizing: border-box; padding: 4px; background: linear-gradient(155deg, #c4c0b4, #e9e6de 48%, #fffefb) content-box, linear-gradient(155deg, #ffffff, #d2cec3) border-box; box-shadow: inset 0 1px 0 #fff; transform: {{top3}}"></button><span style="position: absolute; left: 173px; top: calc(767px - var(--d)); display: flex"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6.300"></circle><circle cx="12" cy="12" r="2.400"></circle><path d="M12 5.700V2.900" stroke-width="3.200" stroke-linecap="butt" transform="rotate(0 12 12)"></path><path d="M12 5.700V2.900" stroke-width="3.200" stroke-linecap="butt" transform="rotate(45 12 12)"></path><path d="M12 5.700V2.900" stroke-width="3.200" stroke-linecap="butt" transform="rotate(90 12 12)"></path><path d="M12 5.700V2.900" stroke-width="3.200" stroke-linecap="butt" transform="rotate(135 12 12)"></path><path d="M12 5.700V2.900" stroke-width="3.200" stroke-linecap="butt" transform="rotate(180 12 12)"></path><path d="M12 5.700V2.900" stroke-width="3.200" stroke-linecap="butt" transform="rotate(225 12 12)"></path><path d="M12 5.700V2.900" stroke-width="3.200" stroke-linecap="butt" transform="rotate(270 12 12)"></path><path d="M12 5.700V2.900" stroke-width="3.200" stroke-linecap="butt" transform="rotate(315 12 12)"></path></svg></span>
+<span style="position: absolute; left: 236px; width: 120px; top: calc(774px - var(--d)); text-align: center; font-size: 15px; line-height: 20px">volume</span>
+<span aria-hidden="true" style="position: absolute; left: 234px; top: calc(636px - var(--d)); width: 124px; height: 124px; border-radius: 62px; box-shadow: 0 9px 18px 2px rgba(60,55,40,.55)"></span><sc-for list="{{sv}}" as="q" hint-placeholder-count="1"><span aria-hidden="true" style="position: absolute; left: 234px; top: calc(636px - var(--d)); width: 124px; height: 124px; border-radius: 62px; pointer-events: none; background: {{q.c}}; transform: {{q.t}}"></span></sc-for>
+<div onPointerDown="{{vol.down}}" onPointerMove="{{vol.move}}" onPointerUp="{{vol.up}}" onPointerCancel="{{vol.up}}" style="position: absolute; left: 234px; top: calc(636px - var(--d)); width: 124px; height: 124px; border-radius: 62px; touch-action: none; cursor: grab; box-sizing: border-box; padding: 7px; background: linear-gradient(155deg, #0f0f0e, #282825 50%, #4d4d47) content-box, linear-gradient(155deg, #5a5a54, #1a1a18) border-box; box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 0 0 1px rgba(255,255,255,.08); transform: {{topv}}"><span style="position: absolute; inset: 0; transform: rotate({{volrot}})"><span style="position: absolute; left: 53px; top: 14px; width: 18px; height: 18px; border-radius: 9px; transform: rotate({{volback}}); background: linear-gradient(155deg, #bdb9ad, #ffffff 75%); box-shadow: inset 0 2px 3px rgba(0,0,0,.5)"></span></span></div>
+</div>
+<button type="button" id="tilt" style="position: absolute; left: 60px; top: calc(912px - var(--d)); width: 350px; height: 56px; border-radius: 28px; font-size: 18px; background: #232320; color: #fff">Zet kantelen aan</button>
+<div class="manual" style="position: absolute; left: 40px; top: calc(898px - var(--d)); width: 390px; display: flex; justify-content: space-between; align-items: center; font-size: 15px; font-variant-numeric: tabular-nums">
+<span style="width: 130px">Voor/achter {{deg}}°</span><button type="button" onClick="{{straight}}" style="height: 44px; padding: 0 18px; border-radius: 22px; font-size: 15px; background: #fff; box-shadow: inset 0 0 0 1px #c9c5b9">Recht</button><span style="width: 130px; text-align: right">Links/rechts {{sideDeg}}°</span>
+</div>
+<input class="manual" type="range" min="-30" max="30" step="1" value="{{angle}}" onInput="{{look}}" aria-label="Kijkhoek voor en achter, in graden" style="position: absolute; left: 40px; top: calc(954px - var(--d)); width: 183px; height: 32px; margin: 0; accent-color: #232320">
+<input class="manual" type="range" min="-30" max="30" step="1" value="{{sideAngle}}" onInput="{{lookSide}}" aria-label="Kijkhoek links en rechts, in graden" style="position: absolute; left: 247px; top: calc(954px - var(--d)); width: 183px; height: 32px; margin: 0; accent-color: #232320">
+</div>
+</template>
+<script>
+// Fills the {{names}} in the template and updates them after every change.
+class DCLogic {
+  setState(o) { Object.assign(this.state, o); if (!this.queued) { this.queued = true; requestAnimationFrame(() => { this.queued = false; this.paint(); }); } }
+}
+const read = (path, scope) => path.split('.').reduce((o, k) => o == null ? o : o[k], scope);
+function bind(node, get) {
+  const work = [];
+  if (node.nodeType === 3) {
+    const src = node.data; let old;
+    if (src.includes('{{')) work.push(() => { const v = src.replace(/\{\{(.+?)\}\}/g, (m, p) => read(p, get())); if (v !== old) node.data = old = v; });
+    return work;
+  }
+  if (node.nodeType !== 1) return work;
+  if (node.localName === 'sc-for') {
+    const model = [...node.childNodes].map((c) => c.cloneNode(true)), list = node.getAttribute('list').slice(2, -2), as = node.getAttribute('as'), rows = [];
+    node.textContent = ''; node.style.display = 'contents';
+    work.push(() => {
+      const items = read(list, get());
+      while (rows.length > items.length) rows.pop().nodes.forEach((n) => n.remove());
+      while (rows.length < items.length) { const row = { nodes: model.map((n) => n.cloneNode(true)) }, k = rows.length; row.work = row.nodes.flatMap((n) => bind(n, () => ({ ...get(), [as]: read(list, get())[k] }))); node.append(...row.nodes); rows.push(row); }
+      rows.forEach((r) => r.work.forEach((w) => w()));
+    });
+    return work;
+  }
+  for (const a of [...node.attributes]) {
+    if (!a.value.includes('{{')) continue;
+    const src = a.value, name = a.name; let old;
+    if (name.startsWith('on')) { node.removeAttribute(name); node.addEventListener(name.slice(2), (e) => read(src.slice(2, -2), get())(e)); continue; }
+    work.push(() => { const v = src.replace(/\{\{(.+?)\}\}/g, (m, p) => read(p, get())); if (v === old) return; old = v; if (name === 'value') node.value = v; else node.setAttribute(name, v); });
+  }
+  return work.concat([...node.childNodes].flatMap((c) => bind(c, get)));
+}
+class Component extends DCLogic {
+  state = { t: 2, on: true, air: false, v: 60, look: 25, side: 15 };
+  componentWillUnmount() { clearInterval(this.timer); clearInterval(this.swing); clearTimeout(this.wait); if (this.ctx) this.ctx.close(); }
+  noise(level, v = this.state.v) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC || (!this.ctx && level === 0)) return;
+    if (!this.ctx) {
+      const c = this.ctx = new AC(), buf = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), x = buf.getChannelData(0);
+      for (let k = 0; k < x.length; k++) x[k] = Math.random() * 2 - 1;
+      const src = c.createBufferSource(), low = c.createBiquadFilter();
+      this.gain = c.createGain(); this.gain.gain.value = 0;
+      low.type = 'lowpass'; low.frequency.value = 5200;
+      src.buffer = buf; src.loop = true; src.connect(low); low.connect(this.gain); this.gain.connect(c.destination); src.start();
+    }
+    if (this.ctx.state === 'suspended') this.ctx.resume();
+    // Static that lasts longer than a second drops to 10%, until the next station has been passed.
+    this.level = level;
+    if (level === 0) { clearTimeout(this.wait); this.wait = null; this.soft = false; }
+    else if (!this.wait) this.wait = setTimeout(() => { this.soft = true; this.noise(this.level); }, 1000);
+    this.gain.gain.setTargetAtTime(level * (this.soft ? 0.1 : 1) * 0.12 * v / 100, this.ctx.currentTime, this.soft ? 0.2 : 0.04);
+  }
+  // Start the sound engine from a touch, without changing what is heard.
+  wake() {
+    if (!this.ctx) { this.noise(1e-9); this.noise(this.state.on ? this.hiss(this.state.t) : 0); }
+    else if (this.ctx.state !== 'running') this.ctx.resume();
+  }
+  // The click of a push button: a short tick and a low knock; going in sounds a little lower than coming out.
+  click(down) {
+    this.wake();
+    const c = this.ctx;
+    if (!c) return;
+    const n = Math.round(c.sampleRate * 0.03), buf = c.createBuffer(1, n, c.sampleRate), x = buf.getChannelData(0), at = c.currentTime + 0.005;
+    for (let k = 0; k < n; k++) x[k] = (Math.random() * 2 - 1) * Math.exp(-k / (c.sampleRate * 0.0025));
+    const tick = c.createBufferSource(), band = c.createBiquadFilter(), loud = c.createGain();
+    tick.buffer = buf; band.type = 'bandpass'; band.frequency.value = down ? 2300 : 3100; band.Q.value = 0.8; loud.gain.value = 0.9;
+    tick.connect(band); band.connect(loud); loud.connect(c.destination); tick.start(at);
+    const knock = c.createOscillator(), fade = c.createGain();
+    knock.frequency.setValueAtTime(down ? 210 : 280, at); knock.frequency.exponentialRampToValueAtTime(90, at + 0.04);
+    fade.gain.setValueAtTime(0.35, at); fade.gain.exponentialRampToValueAtTime(0.001, at + 0.05);
+    knock.connect(fade); fade.connect(c.destination); knock.start(at); knock.stop(at + 0.06);
+  }
+  // Move the point of view back to straight above in half a second.
+  straighten() {
+    clearInterval(this.swing);
+    const { look, side } = this.state, start = Date.now();
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { this.setState({ look: 0, side: 0 }); return; }
+    this.swing = setInterval(() => {
+      const p = Math.min(1, (Date.now() - start) / 500), k = 1 - p * p * (3 - 2 * p);
+      if (p === 1) clearInterval(this.swing);
+      this.setState({ look: look * k, side: side * k });
+    }, 25);
+  }
+  hiss(t) { return Math.max(0, Math.min(1, (Math.abs(t - Math.round(t)) - 0.05) / 0.3)); }
+  // How far before its own line the needle already cuts through a name (1 = the way between two stations).
+  // The letters stand up to 21 px above the line and end 304 px from the middle of the disc.
+  cut(name) {
+    if (!this.cuts) this.cuts = {};
+    if (!this.cuts[name]) {
+      let w = name.length * 10;
+      try { const c = document.createElement('canvas').getContext('2d'); c.font = "600 18px 'Helvetica Neue', Helvetica, Inter, Arial, sans-serif"; w = c.measureText(name).width; } catch (e) {}
+      this.cuts[name] = Math.min(0.75, Math.atan(23.5 / (304 - w)) * 180 / Math.PI / 15);
+    }
+    return this.cuts[name];
+  }
+  // The station the knob snaps to at t, or null in the free area.
+  caught(t, N) {
+    const lo = Math.floor(t), hi = Math.ceil(t);
+    if (hi - t < this.cut(N[((hi % 8) + 8) % 8])) return hi;
+    return t - lo < 0.12 ? lo : null;
+  }
+  tune(t) {
+    clearInterval(this.timer);
+    this.move(t);
+  }
+  move(t) {
+    if (Math.floor(t) !== Math.floor(this.state.t)) { clearTimeout(this.wait); this.wait = null; this.soft = false; }
+    this.noise(this.hiss(t));
+    this.setState({ t, on: true });
+  }
+  glide(to) {
+    clearInterval(this.timer);
+    const from = this.state.t, start = Date.now(), ms = Math.abs(to - from) < 0.8 ? 250 : 900;
+    if (from === to || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { this.move(to); return; }
+    this.timer = setInterval(() => {
+      const p = Math.min(1, (Date.now() - start) / ms);
+      if (p === 1) clearInterval(this.timer);
+      this.move(p === 1 ? to : from + (to - from) * (p < 0.5 ? 2 * p * p : 1 - 2 * (1 - p) * (1 - p)));
+    }, 30);
+  }
+  renderVals() {
+    const N = ["Radio 538", "NPO 3FM", "NPO Radio 1", "BNR Nieuwsradio", "Jazz London Radio", "BBC Radio 6 Music", "Worldwide FM", "Linn Jazz"];
+    const { t, on, v } = this.state, i = Math.round(t), at = this.caught(t, N), wrap = (n) => ((n % 8) + 8) % 8;
+    // The disc has 24 places, 15 degrees apart, and turns without an end.
+    const names = [];
+    for (let k = i - 5; k <= i + 5; k++) { const here = on && k === at; names.push({ n: N[wrap(k)], a: (k * 15) + 'deg', w: here ? 600 : 400, c: here ? '#232320' : '#5c5b55' }); }
+    const setVol = (x) => { x = Math.max(0, Math.min(100, x)); this.noise(this.state.on ? this.hiss(this.state.t) : 0, x); this.setState({ v: x }); };
+    const drag = (value, apply, end) => ({
+      down: (e) => { this.last = value(e); this.moved = 0; e.currentTarget.setPointerCapture(e.pointerId); },
+      move: (e) => { if (this.last == null) return; const a = value(e), d = a - this.last; this.last = a; this.moved += Math.abs(d); if (this.moved > 2) apply(d); },
+      up: () => { if (this.last == null) return; this.last = null; if (end) end(this.moved > 2); },
+    });
+    // The scale of the picture on screen, so a drag follows the finger at any zoom.
+    const zoom = (e, w) => e.currentTarget.getBoundingClientRect().width / w;
+    // The knob snaps close to a station and wherever the needle would cut through a name; elsewhere it stays put, in the static.
+    const got = () => this.caught(this.state.t, N);
+    const next = () => got() == null ? Math.ceil(this.state.t) : got() + 1, prev = () => got() == null ? Math.floor(this.state.t) : got() - 1;
+    const settle = (moved) => {
+      if (moved) { if (got() != null) this.glide(got()); return; }
+      const n = next(); this.glide(n);
+    };
+    const turnVol = drag((e) => { const r = e.currentTarget.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180 / Math.PI; },
+      (d) => { d = ((d + 540) % 360) - 180; setVol(this.state.v + d / 2.7); });
+    const down = (p) => ({ press: p ? 'scale(.95)' : 'scale(1)', shadow: p ? '0 1px 2px rgba(60,55,40,.4), inset 0 3px 6px rgba(60,55,40,.4)' : '0 7px 10px rgba(60,55,40,.36), 0 2px 3px rgba(60,55,40,.35), inset 0 1px 0 #fff',
+      light: p ? '#35C722' : '#a9a69b', glow: p ? '0 0 8px #35C722, inset 0 0 0 1px #1a7a0f' : 'inset 0 1px 2px rgba(0,0,0,.4)' });
+    const b1 = down(on), b2 = down(this.state.air);
+    // Depth: seen from an angle, a layer z px above the face moves away from the viewer by z * tan(angle); a deeper layer moves the other way.
+    // look = from the front (+) or the back (-), side = from the right (+) or the left (-).
+    const { look, side, air } = this.state, rad = Math.PI / 180, sx = Math.tan(side * rad), sy = Math.tan(look * rad) / Math.cos(side * rad), text = (d) => String(Math.round(d)).replace('-', '−');
+    const lift = (z) => 'translate(' + (-z * sx).toFixed(2) + 'px, ' + (-z * sy).toFixed(2) + 'px)';
+    const wall = (from, to, c) => { const out = []; for (let z = from; z < to; z += 1) out.push({ t: lift(z), c }); return out; };
+    const cream = 'linear-gradient(90deg, #a5a093, #e4e0d5 35%, #cdc8bb 65%, #969183)', black = 'linear-gradient(90deg, #0b0b0a, #55554f 32%, #2b2b28 62%, #0b0b0a)', shell = 'linear-gradient(90deg, #a9a497, #c8c3b6 12%, #bdb8aa 88%, #98937f)';
+    const h1 = on ? 8 : 24, h2 = air ? 8 : 24, h3 = this.state.set ? 8 : 24;
+    return { angle: Math.round(look), sideAngle: Math.round(side), deg: text(look), sideDeg: text(side), straight: () => this.straighten(),
+      look: (e) => { clearInterval(this.swing); this.setState({ look: +e.target.value }); }, lookSide: (e) => { clearInterval(this.swing); this.setState({ side: +e.target.value }); },
+      scene: this.state.live ? 'none' : 'perspective(2800px) rotateX(' + look.toFixed(2) + 'deg) rotateY(' + (-side).toFixed(2) + 'deg)',
+      floor: lift(-30), caseLow: wall(-30, -18, shell), wheelSide: wall(-18, -8, '#161614'), wheelTop: lift(-8), caseHigh: wall(-18, 0, shell),
+      deep: lift(-14), needle: lift(-10), shine: (0.25 + Math.hypot(look, side) / 60).toFixed(2), glass: 'translate(' + (side * 3).toFixed(1) + 'px, ' + (look * 4 - 100).toFixed(1) + 'px)',
+      s1: wall(0, h1, cream), top1: lift(h1), s2: wall(0, h2, cream), top2: lift(h2), s3: wall(0, h3, cream), top3: lift(h3), sv: wall(0, 48, black), topv: lift(48),
+      settings: () => { this.click(true); this.setState({ set: true }); setTimeout(() => { this.click(false); this.setState({ set: false }); }, 160); },
+      names, on, rot: (-t * 15) + 'deg', wheelRot: (-t * 34.4).toFixed(2),
+      toggle: () => { this.click(!on); if (on) { clearInterval(this.timer); this.noise(0); this.setState({ on: false }); } else this.move(this.state.t); },
+      air: this.state.air, airplay: () => { this.click(!this.state.air); this.setState({ air: !this.state.air }); },
+      press: b1.press, pressShadow: b1.shadow, l1: b1.light, l1Glow: b1.glow, press2: b2.press, pressShadow2: b2.shadow, l2: b2.light, l2Glow: b2.glow,
+      wheel: drag((e) => e.clientX / zoom(e, 140), (d) => this.tune(this.state.t - d / 48), settle),
+      disc: drag((e) => e.clientY / zoom(e, 390), (d) => this.tune(this.state.t - d / 60), (m) => { if (m) settle(m); }),
+      keys: (e) => { if (e.key === 'ArrowRight' || e.key === 'Enter') this.glide(next()); if (e.key === 'ArrowLeft') this.glide(prev()); },
+      vol: turnVol, volrot: (v * 2.7 - 135) + 'deg', volback: (135 - v * 2.7) + 'deg' }; // glide
+  }
+}
+
+const app = new Component(), root = document.getElementById('app');
+root.append(document.getElementById('view').content.cloneNode(true));
+let vals = app.renderVals();
+const work = [...root.childNodes].flatMap((n) => bind(n, () => vals));
+app.paint = () => { vals = app.renderVals(); work.forEach((w) => w()); };
+app.paint();
+const box = document.getElementById('box');
+const fit = () => {
+  const phone = innerWidth < 560, d = phone ? 85 : 0;
+  // On a phone the drawing starts at the edge of the case; the margin around it is left out.
+  const w = phone ? 440 : 470, h = phone ? 890 : 1010, x = phone ? 15 : 0, y = phone ? 16 : 0;
+  const s = phone ? Math.min(innerWidth / w, Math.max(0.72, innerHeight / h)) : Math.min(1.15, Math.max(0.6, innerHeight / h));
+  root.style.setProperty('--d', d + 'px');
+  root.style.transform = `scale(${s}) translate(${-x}px, ${-y}px)`;
+  box.style.width = w * s + 'px'; box.style.height = h * s + 'px';
+};
+// iPhones allow sound only from the end of a touch.
+addEventListener('pointerup', () => { app.wake(); });
+addEventListener('resize', fit); fit();
+
+// Tilting. Straight is the way the phone is held at the tap; from there the layers shift with the phone.
+// The drawing itself stays flat then, because the real screen is what tilts.
+const tilt = document.getElementById('tilt'), html = document.documentElement;
+let zero = null, seen = false;
+const axes = (e) => {
+  const r = Math.PI / 180, a = (e.alpha || 0) * r, b = e.beta * r, g = e.gamma * r, { sin, cos } = Math;
+  return [[cos(a) * cos(g) - sin(a) * sin(b) * sin(g), sin(a) * cos(g) + cos(a) * sin(b) * sin(g), -cos(b) * sin(g)],
+    [-sin(a) * cos(b), cos(a) * cos(b), sin(b)],
+    [cos(a) * sin(g) + sin(a) * sin(b) * cos(g), sin(a) * sin(g) - cos(a) * sin(b) * cos(g), cos(b) * cos(g)]];
+};
+const dot = (p, q) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2];
+const limit = (x) => Math.max(-30, Math.min(30, x));
+function onTilt(e) {
+  if (e.beta == null || e.gamma == null) return;
+  const [x, y, z] = axes(e);
+  if (!zero) zero = z;
+  if (!seen) { seen = true; tilt.textContent = 'Zet recht'; app.setState({ live: true }); }
+  const look = limit(-Math.asin(Math.max(-1, Math.min(1, dot(y, zero)))) * 180 / Math.PI), side = limit(Math.atan2(dot(x, zero), dot(z, zero)) * 180 / Math.PI);
+  const s = app.state;
+  app.setState({ look: s.look + (look - s.look) * 0.35, side: s.side + (side - s.side) * 0.35 });
+}
+if (window.DeviceOrientationEvent && matchMedia('(pointer: coarse)').matches) html.classList.add('motion');
+tilt.addEventListener('click', async () => {
+  if (seen) { zero = null; return; }
+  const ask = DeviceOrientationEvent.requestPermission;
+  let ok = true;
+  try { if (ask) ok = await ask.call(DeviceOrientationEvent) === 'granted'; } catch (err) { ok = false; }
+  if (ok) { addEventListener('deviceorientation', onTilt); setTimeout(() => { if (!seen) html.classList.remove('motion'); }, 2500); }
+  else html.classList.remove('motion');  // Refused: the sliders take over.
+});
+</script>
+</body>
+</html>
