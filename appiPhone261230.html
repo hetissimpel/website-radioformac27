@@ -88,9 +88,9 @@ function bind(node, get) {
   }
   return work.concat([...node.childNodes].flatMap((c) => bind(c, get)));
 }
-// Each click: hard parts touch (hits, in ms) and ring very briefly (modes: Hz, ms, loudness). 0.6 = the chosen loudness.
-const BALL = { step: 5, loud: 0.3 * 0.6, hits: [[0, 0.35], [7, 1]], modes: [[1900, 3, 0.8], [3100, 2.4, 1], [4900, 1.4, 0.6]], scrape: 0.35 };
-const STOP = { loud: 0.42 * 0.6, hits: [[0, 1], [9, 0.3]], modes: [[620, 7, 0.8], [1250, 5, 1], [2300, 3, 0.7], [3900, 1.6, 0.4]], scrape: 0.3 };
+// Each click: hard parts touch (hits, in ms) and ring very briefly (modes: Hz, ms, loudness). 0.3 = the loudness on trial.
+const BALL = { step: 5, loud: 0.3 * 0.3, hits: [[0, 0.35], [7, 1]], modes: [[1900, 3, 0.8], [3100, 2.4, 1], [4900, 1.4, 0.6]], scrape: 0.35 };
+const STOP = { ...BALL, loud: BALL.loud * 1.05 };
 class Component extends DCLogic {
   state = { t: 2, on: true, air: false, v: 60, look: 25, side: 15 };
   componentWillUnmount() { clearInterval(this.timer); clearInterval(this.swing); clearTimeout(this.wait); if (this.ctx) this.ctx.close(); }
@@ -156,11 +156,11 @@ class Component extends DCLogic {
     }
     let top = 0;
     for (const s of x) top = Math.max(top, Math.abs(s));
-    const g = kind.loud * (0.9 + Math.random() * 0.2) / top;
+    const g = kind.loud * (0.98 + Math.random() * 0.04) / top;
     for (let k = 0; k < n; k++) x[k] *= g * Math.min(1, (n - k) / (rate * 0.004));
     return x;
   }
-  // The ratchet of the volume knob (a ball that falls into a notch every 5%) and the heavier click at its two stops.
+  // The ratchet of the volume knob (a ball that falls into a notch every 5%) and the same click, 5% louder, at its two stops.
   ratchet(stop) {
     this.wake();
     const c = this.ctx;
