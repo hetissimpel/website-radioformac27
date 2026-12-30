@@ -88,8 +88,8 @@ function bind(node, get) {
   }
   return work.concat([...node.childNodes].flatMap((c) => bind(c, get)));
 }
-// Each click: hard parts touch (hits, in ms) and ring very briefly (modes: Hz, ms, loudness). 0.3 = the loudness on trial.
-const BALL = { step: 5, loud: 0.3 * 0.3, hits: [[0, 0.35], [7, 1]], modes: [[1900, 3, 0.8], [3100, 2.4, 1], [4900, 1.4, 0.6]], scrape: 0.35 };
+// Each click: hard parts touch (hits, in ms) and ring very briefly (modes: Hz, ms, loudness). 0.2 = the chosen loudness.
+const BALL = { step: 5, loud: 0.3 * 0.2, hits: [[0, 0.35], [7, 1]], modes: [[1900, 3, 0.8], [3100, 2.4, 1], [4900, 1.4, 0.6]], scrape: 0.35 };
 const STOP = { ...BALL, loud: BALL.loud * 1.05 };
 class Component extends DCLogic {
   state = { t: 2, on: true, air: false, v: 60, look: 25, side: 15 };
